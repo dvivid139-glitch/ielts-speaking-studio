@@ -44,6 +44,9 @@
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
     headerProgressBtn: document.getElementById("headerProgressBtn"),
     headerProgressText: document.getElementById("headerProgressText"),
+    mobileProgressBtn: document.getElementById("mobileProgressBtn"),
+    mobileProgressText: document.getElementById("mobileProgressText"),
+    mobileRandomBtn: document.getElementById("mobileRandomBtn"),
     masteryCountText: document.getElementById("masteryCountText"),
     masteryProgressBar: document.getElementById("masteryProgressBar"),
     masteryProgressFill: document.getElementById("masteryProgressFill"),
@@ -170,6 +173,9 @@
     const percent = (count / total) * 100;
 
     els.headerProgressText.textContent = `${count} / ${total} Mastered`;
+    if (els.mobileProgressText) {
+      els.mobileProgressText.textContent = `${count}/${total} Done`;
+    }
     els.masteryCountText.textContent = `${count} of ${total} completed`;
     els.masteryProgressBar.setAttribute("aria-valuenow", String(count));
     els.masteryProgressFill.style.width = `${percent}%`;
@@ -670,11 +676,22 @@
       }
     });
 
-    // Header Progress Jump & Hero Actions
+    // Header & Mobile Bottom Nav Actions
     els.headerProgressBtn.addEventListener("click", () => {
       const section = document.getElementById("cue-cards");
       if (section) section.scrollIntoView({ behavior: "smooth" });
     });
+
+    if (els.mobileProgressBtn) {
+      els.mobileProgressBtn.addEventListener("click", () => {
+        const section = document.getElementById("cue-cards");
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    if (els.mobileRandomBtn) {
+      els.mobileRandomBtn.addEventListener("click", openRandomTopic);
+    }
 
     els.heroStartBtn.addEventListener("click", openRandomTopic);
     els.headerRandomBtn.addEventListener("click", openRandomTopic);

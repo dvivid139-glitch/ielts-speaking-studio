@@ -2011,6 +2011,25 @@ button:disabled {
   color: var(--crimson-950);
 }
 
+/* Mobile Bottom Navigation Dock (Desktop hidden) */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Touch Device Ergonomics */
+@media (hover: none) {
+  .cursor-glow {
+    display: none !important;
+  }
+
+  .cue-card:hover,
+  .criteria-card:hover,
+  .showcase-card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -2039,6 +2058,14 @@ button:disabled {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .header-inner {
+    height: 66px;
+  }
+
   .main-nav {
     display: none;
   }
@@ -2049,38 +2076,291 @@ button:disabled {
   }
 
   .brand-logo-img {
-    height: 38px;
+    height: 36px;
   }
 
   .progress-pill {
     display: none;
   }
 
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .criteria-grid {
-    grid-template-columns: 1fr;
+  .section {
+    padding-block: 48px;
+    scroll-margin-top: 74px;
   }
 
   .hero {
-    padding-block: 52px 60px;
+    padding-block: 40px 48px;
+  }
+
+  .hero-badge {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    min-height: 48px;
   }
 
   .hero-stats {
     width: 100%;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     padding: 14px 16px;
   }
 
-  .search-box {
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .showcase-card {
+    padding: 20px;
+  }
+
+  .showcase-prompt {
+    font-size: 1.2rem;
+  }
+
+  .showcase-footer {
+    flex-wrap: wrap;
+  }
+
+  .criteria-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .format-banner {
+    padding: 22px 18px;
+  }
+
+  .studio-header {
+    align-items: stretch;
+  }
+
+  .mastery-box {
     width: 100%;
     min-width: 0;
   }
 
+  .controls-bar {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* Horizontal swipeable category rail on mobile */
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex-shrink: 0;
+    min-height: 40px;
+  }
+
   .controls-right {
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* 16px font prevents iOS Safari zoom on input focus */
+  .search-box input,
+  #prepNotesInput {
+    font-size: 16px;
+  }
+
+  .controls-right .btn {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 0.82rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cue-card {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .card-prompt {
+    font-size: 1.2rem;
+  }
+
+  .practiced-btn,
+  .practice-card-btn,
+  .followup-toggle-btn {
+    min-height: 42px;
+  }
+
+  /* Full-screen Mobile Sheet Simulator */
+  .modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .simulator-dialog {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .simulator-header {
+    padding: 12px 16px;
+  }
+
+  .sim-card-badge {
+    font-size: 0.92rem;
+    padding: 4px 10px;
+  }
+
+  .sim-category-pill {
+    display: none;
+  }
+
+  .simulator-body {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .sim-cue-card {
+    padding: 18px;
+  }
+
+  .sim-prompt-title {
+    font-size: 1.22rem;
+  }
+
+  .timer-display-row {
+    gap: 14px;
+  }
+
+  .timer-ring-wrap {
+    width: 82px;
+    height: 82px;
+  }
+
+  .timer-readout {
+    font-size: 1.15rem;
+  }
+
+  .simulator-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .sim-footer-count {
+    font-size: 0.78rem;
+  }
+
+  /* Footer space above sticky mobile dock */
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky Mobile Bottom Navigation Dock */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-light);
+    box-shadow: 0 -8px 24px rgba(54, 4, 11, 0.10);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    padding: 4px 6px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-nav-item:active {
+    background: var(--crimson-50);
+    color: var(--crimson-800);
+  }
+
+  .mobile-nav-accent {
+    background: var(--crimson-800);
+    color: var(--white);
+  }
+
+  .mobile-nav-accent:active {
+    background: var(--crimson-950);
+    color: var(--white);
+  }
+}
+
+@media (max-width: 420px) {
+  .controls-right {
+    grid-template-columns: 1fr;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .practice-card-btn {
+    justify-content: center;
+  }
+
+  .timer-display-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
