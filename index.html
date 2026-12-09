@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Speaking Studio — 20 Part 2 Cue Cards &amp; Part 3 Follow-Ups</title>
+  <meta name="description" content="Interactive IELTS Speaking Part 2 & Part 3 preparation studio featuring 20 curated cue cards, 140 follow-up questions, timed prep & speaking simulator, and voice self-recording." />
+
+  <!-- Google Fonts: Playfair Display + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Custom subtle mouse cursor aura (desktop) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="D-VIVID Consultant — IELTS Speaking Studio Home">
+        <img
+          src="assets/dvivid-logo.png"
+          alt="D-VIVID Consultant"
+          class="brand-logo-img"
+        />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">IELTS Speaking</span>
+          <span class="brand-sub">Part 2 &amp; Part 3 Studio</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#cue-cards" class="nav-link">Cue Cards</a>
+        <a href="#band-criteria" class="nav-link">Band Criteria</a>
+        <a href="#exam-format" class="nav-link">Exam Timing</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="progress-pill" id="headerProgressBtn" title="Jump to cue cards progress">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="headerProgressText">0 / 20 Mastered</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="headerRandomBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"/>
+            <line x1="4" x2="21" y1="20" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/>
+            <line x1="15" x2="21" y1="15" y2="21"/>
+            <line x1="4" x2="9" y1="4" y2="9"/>
+          </svg>
+          <span>Random Card</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-pattern" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span>IELTS Academic &amp; General Training Speaking</span>
+        </div>
+
+        <h1 class="hero-title">
+          Speak with <em>Clarity</em>,<br />
+          Poise &amp; Precision.
+        </h1>
+
+        <p class="hero-subtitle">
+          A focused dark-crimson &amp; ivory practice studio built around all <strong>20 Part 2 Cue Cards</strong> and <strong>140 Part 3 Follow-Up Questions</strong>. Prepare with official 1-minute &amp; 2-minute timers, structured bullet notes, and live voice playback.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-white btn-lg" id="heroStartBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Draw a Random Cue Card</span>
+          </button>
+          <a href="#cue-cards" class="btn btn-outline-white btn-lg">
+            <span>Browse All 20 Topics</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" x2="19" y1="12" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Course content summary">
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">20</span>
+            <span class="stat-label">Part 2 Cue Cards</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">80</span>
+            <span class="stat-label">Prompt Bullet Points</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-value">140</span>
+            <span class="stat-label">Part 3 Follow-Ups</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Showcase Card -->
+      <div class="hero-showcase">
+        <div class="showcase-card hover-spotlight" id="heroShowcaseCard">
+          <div class="showcase-top">
+            <span class="showcase-tag">
+              <span class="live-dot" aria-hidden="true"></span>
+              Sample Cue Card &bull; Part 2
+            </span>
+            <span class="showcase-num" id="heroCardNum">01</span>
+          </div>
+
+          <p class="showcase-prompt" id="heroCardPrompt">
+            Describe a time you changed your mind about an important decision.
+          </p>
+
+          <div class="showcase-bullets-wrap">
+            <span class="should-say-label">You should say:</span>
+            <ul class="showcase-bullets" id="heroCardBullets">
+              <li>What the decision was</li>
+              <li>Why you made it initially</li>
+              <li>What changed your mind</li>
+              <li>How you felt afterwards</li>
+            </ul>
+          </div>
+
+          <div class="showcase-footer">
+            <div class="timer-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>1 min prep &bull; 2 min talk</span>
+            </div>
+            <div class="showcase-actions">
+              <button type="button" class="showcase-shuffle-btn" id="heroShuffleBtn" title="Preview another cue card">
+                Shuffle
+              </button>
+              <button type="button" class="showcase-practice-btn" id="heroPracticeThisBtn">
+                Practice Now &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IELTS Speaking Band Criteria Section -->
+  <section class="section criteria-section" id="band-criteria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Assessment Framework</span>
+        <h2 class="section-title">The 4 IELTS Speaking Band Descriptors</h2>
+        <p class="section-lead">
+          Hover over each criterion to inspect what examiners listen for across Part 2 long turns and Part 3 abstract discussions.
+        </p>
+      </div>
+
+      <div class="criteria-grid">
+        <article class="criteria-card hover-spotlight">
+          <div class="criteria-icon-row">
+            <span class="criteria-num">01</span>
+            <span class="criteria-weight">25% Score</span>
+          </div>
+          <h3 class="criteria-title">Fluency &amp; Coherence</h3>
+          <p class="criteria-desc">
+            Speak smoothly without unnatural pauses, link ideas naturally with discourse markers, and develop full 2-minute narratives.
+          </p>
+          <span class="criteria-tip">Tip: Cover all 4 cue bullets in sequence, then expand on feelings.</span>
+        </article>
+
+        <article class="criteria-card hover-spotlight">
+          <div class="criteria-icon-row">
+            <span class="criteria-num">02</span>
+            <span class="criteria-weight">25% Score</span>
+          </div>
+          <h3 class="criteria-title">Lexical Resource</h3>
+          <p class="criteria-desc">
+            Use precise topic vocabulary, natural collocations, and idiomatic expressions without forcing overly academic phrasing.
+          </p>
+          <span class="criteria-tip">Tip: Paraphrase the cue prompt instead of repeating exact words.</span>
+        </article>
+
+        <article class="criteria-card hover-spotlight">
+          <div class="criteria-icon-row">
+            <span class="criteria-num">03</span>
+            <span class="criteria-weight">25% Score</span>
+          </div>
+          <h3 class="criteria-title">Grammatical Range</h3>
+          <p class="criteria-desc">
+            Blend past narratives, present reflections, conditionals, and complex clauses accurately across Part 2 &amp; Part 3.
+          </p>
+          <span class="criteria-tip">Tip: Use "would have" &amp; "had I known" for reflection questions.</span>
+        </article>
+
+        <article class="criteria-card hover-spotlight">
+          <div class="criteria-icon-row">
+            <span class="criteria-num">04</span>
+            <span class="criteria-weight">25% Score</span>
+          </div>
+          <h3 class="criteria-title">Pronunciation</h3>
+          <p class="criteria-desc">
+            Maintain clear word stress, natural sentence rhythm, and expressive intonation to emphasize key turning points.
+          </p>
+          <span class="criteria-tip">Tip: Record your 2-minute response in the simulator to self-audit.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IELTS Exam Format Strip -->
+  <section class="section format-section" id="exam-format">
+    <div class="container">
+      <div class="format-banner">
+        <div class="format-step">
+          <div class="format-badge">Part 2 &bull; Preparation</div>
+          <h3 class="format-heading">1 Minute Note-Taking</h3>
+          <p class="format-text">Read the cue card prompt and jot down 4–6 keywords per bullet point—never full sentences.</p>
+        </div>
+        <div class="format-arrow" aria-hidden="true">&rarr;</div>
+        <div class="format-step">
+          <div class="format-badge">Part 2 &bull; Long Turn</div>
+          <h3 class="format-heading">1–2 Minutes Speaking</h3>
+          <p class="format-text">Deliver a structured monologue covering every bullet until the examiner signals you to stop.</p>
+        </div>
+        <div class="format-arrow" aria-hidden="true">&rarr;</div>
+        <div class="format-step">
+          <div class="format-badge">Part 3 &bull; Discussion</div>
+          <h3 class="format-heading">4–5 Minutes Follow-Ups</h3>
+          <p class="format-text">Answer 7 deeper analytical questions connecting your story to broader social trends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Cue Cards Studio -->
+  <main class="section studio-section" id="cue-cards">
+    <div class="container">
+      <div class="studio-header">
+        <div>
+          <span class="section-eyebrow">Complete PDF Collection</span>
+          <h2 class="section-title">20 IELTS Speaking Cue Cards</h2>
+        </div>
+
+        <div class="mastery-box">
+          <div class="mastery-meta">
+            <span>Practice Progress</span>
+            <strong id="masteryCountText">0 of 20 completed</strong>
+          </div>
+          <div class="mastery-bar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="masteryProgressBar">
+            <div class="mastery-fill" id="masteryProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="controls-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter cue cards by theme">
+          <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">
+            All Topics <span class="tab-count">20</span>
+          </button>
+          <button type="button" class="filter-tab" data-category="experiences" role="tab" aria-selected="false">
+            Experiences &amp; Events <span class="tab-count">9</span>
+          </button>
+          <button type="button" class="filter-tab" data-category="people" role="tab" aria-selected="false">
+            People &amp; Relationships <span class="tab-count">6</span>
+          </button>
+          <button type="button" class="filter-tab" data-category="places" role="tab" aria-selected="false">
+            Places &amp; Environment <span class="tab-count">3</span>
+          </button>
+          <button type="button" class="filter-tab" data-category="media" role="tab" aria-selected="false">
+            Media &amp; Society <span class="tab-count">2</span>
+          </button>
+        </div>
+
+        <div class="controls-right">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" x2="16.65" y1="21" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search topics or follow-up questions..."
+              aria-label="Search cue cards and follow-up questions"
+            />
+            <button type="button" class="search-clear-btn hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+          </div>
+
+          <button type="button" class="btn btn-outline-red btn-sm" id="unpracticedOnlyBtn" aria-pressed="false">
+            To Practice
+          </button>
+
+          <button type="button" class="btn btn-outline-red btn-sm" id="toggleAllFollowupsBtn" aria-pressed="false">
+            Expand All Part 3
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Row -->
+      <div class="results-meta" id="resultsMeta">
+        Showing <strong id="visibleCount">20</strong> of 20 cue cards
+      </div>
+
+      <!-- Cue Cards Grid -->
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Populated dynamically via js/app.js -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" x2="16.65" y1="21" y2="16.65"/>
+          </svg>
+        </div>
+        <h3>No matching cue cards found</h3>
+        <p>Try clearing your search term or switching back to all topic categories.</p>
+        <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive IELTS Speaking Practice Simulator Modal -->
+  <div class="modal-backdrop hidden" id="simulatorModal" role="dialog" aria-modal="true" aria-labelledby="modalPromptTitle">
+    <div class="simulator-dialog">
+      <div class="simulator-header">
+        <div class="simulator-header-left">
+          <span class="sim-card-badge" id="modalCardBadge">Cue Card 01</span>
+          <span class="sim-category-pill" id="modalCategoryPill">Experiences &amp; Events</span>
+        </div>
+
+        <div class="simulator-header-actions">
+          <button type="button" class="btn-icon-text" id="modalPracticedToggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="modalPracticedLabel">Mark Practiced</span>
+          </button>
+          <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close simulator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" x2="6" y1="6" y2="18"/>
+              <line x1="6" x2="18" y1="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="simulator-body">
+        <!-- Left Column: Part 2 Cue Card + Timer + Voice Recorder -->
+        <div class="sim-left">
+          <div class="sim-cue-card">
+            <span class="sim-part-label">IELTS Speaking &bull; Part 2 Cue Card</span>
+            <h2 class="sim-prompt-title" id="modalPromptTitle">
+              Describe a time you changed your mind about an important decision.
+            </h2>
+            <p class="sim-should-say">You should say:</p>
+            <ul class="sim-bullets" id="modalBullets"></ul>
+          </div>
+
+          <!-- Timer & Voice Recording Studio -->
+          <div class="sim-timer-panel">
+            <div class="timer-modes" role="group" aria-label="Speaking timer presets">
+              <button type="button" class="timer-mode-btn active" data-seconds="60" id="prepModeBtn">
+                1:00 Prep
+              </button>
+              <button type="button" class="timer-mode-btn" data-seconds="120" id="speakModeBtn">
+                2:00 Speak
+              </button>
+            </div>
+
+            <div class="timer-display-row">
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="timer-ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="timer-ring-progress" id="timerRingProgress" cx="50" cy="50" r="44"></circle>
+                </svg>
+                <div class="timer-readout" id="timerDisplay">01:00</div>
+              </div>
+
+              <div class="timer-controls">
+                <p class="timer-status-text" id="timerStatusText">Ready for 1-minute preparation</p>
+                <div class="timer-btn-group">
+                  <button type="button" class="btn btn-primary btn-sm" id="timerStartPauseBtn">Start Timer</button>
+                  <button type="button" class="btn btn-outline-red btn-sm" id="timerResetBtn">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Browser Audio Self-Recorder -->
+            <div class="recorder-box">
+              <div class="recorder-row">
+                <button type="button" class="rec-btn" id="recordToggleBtn">
+                  <span class="rec-dot" aria-hidden="true"></span>
+                  <span id="recordBtnLabel">Record Response</span>
+                </button>
+                <div class="rec-wave hidden" id="recWave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="rec-hint" id="recStatusHint">Optional self-evaluation</span>
+              </div>
+              <audio id="recordedAudio" controls class="recorded-audio hidden"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Prep Notes + Part 3 Follow-Up Questions -->
+        <div class="sim-right">
+          <div class="sim-notes-box">
+            <div class="sim-box-header">
+              <label for="prepNotesInput" class="sim-box-title">1-Minute Prep Keywords</label>
+              <span class="sim-saved-hint" id="notesSavedHint">Auto-saved locally</span>
+            </div>
+            <textarea
+              id="prepNotesInput"
+              rows="4"
+              placeholder="Jot down quick keywords for each bullet: who, when, turning point, feelings..."
+            ></textarea>
+          </div>
+
+          <div class="sim-part3-box">
+            <div class="sim-box-header">
+              <div>
+                <span class="sim-part-label-dark">IELTS Speaking &bull; Part 3</span>
+                <h3 class="sim-box-title">Follow-up Questions (7)</h3>
+              </div>
+
+              <div class="examiner-toggle">
+                <button type="button" class="mode-pill active" id="viewAllQBtn">All 7</button>
+                <button type="button" class="mode-pill" id="viewSpotlightQBtn">Examiner Focus</button>
+              </div>
+            </div>
+
+            <!-- All 7 Questions List -->
+            <ol class="sim-questions-list" id="modalQuestionsList"></ol>
+
+            <!-- Examiner Focus One-by-One View -->
+            <div class="examiner-spotlight hidden" id="examinerSpotlight">
+              <span class="spotlight-step" id="spotlightStepLabel">Question 1 of 7</span>
+              <p class="spotlight-question" id="spotlightQuestionText"></p>
+              <div class="spotlight-nav">
+                <button type="button" class="btn btn-outline-red btn-sm" id="prevQuestionBtn">&larr; Previous</button>
+                <button type="button" class="btn btn-primary btn-sm" id="nextQuestionBtn">Next Question &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="simulator-footer">
+        <button type="button" class="btn btn-outline-red btn-sm" id="modalPrevTopicBtn">&larr; Previous Topic</button>
+        <span class="sim-footer-count" id="modalTopicPosition">Topic 1 of 20</span>
+        <button type="button" class="btn btn-primary btn-sm" id="modalNextTopicBtn">Next Topic &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <div class="footer-logo-badge">
+            <img src="assets/dvivid-logo.png" alt="D-VIVID Consultant" class="footer-logo-img" />
+          </div>
+          <div>
+            <span class="footer-title">IELTS Speaking Studio</span>
+            <p class="footer-desc">
+              20 Part 2 Cue Cards &amp; 140 Part 3 Follow-Up Questions crafted for structured, confident Band 8+ speaking practice.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="#top" class="footer-top-link">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
